@@ -11,7 +11,7 @@ const router = express.Router();
 app.use(express.json());
 
 // let cars = [
-  // { id: 1, make: "Toyota", model: "Camry", year: 2022, price: 28000 },
+// { id: 1, make: "Toyota", model: "Camry", year: 2022, price: 28000 },
 //   { id: 2, make: "Tesla", model: "Model S", year: 2023, price: 25000 },
 //   { id: 3, make: "Ford", model: "F-150", year: 2021, price: 35000 },
 // ];
@@ -92,7 +92,7 @@ router.delete("/cars/:id", async (req, res) => {
 
 router.get("/cars/:id", async (req, res) => {
   const carId = parseInt(req.params.id);
-  const [singleCar] = await db.select().from(cars).where(eq(cars.id,carId));
+  const [singleCar] = await db.select().from(cars).where(eq(cars.id, carId));
   res.json(singleCar);
 });
 
